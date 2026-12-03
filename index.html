@@ -1,22 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description"
-      content="AI OpEx hilft produzierenden Unternehmen, operative Probleme schneller zu verstehen, bessere Entscheidungen zu treffen und operative Verluste zu reduzieren – mit einem strukturierten, schnellen und governeden Ansatz aus operativer Erfahrung, Datenanalyse und AI.">
+<meta name="description" content="AI OpEx hilft Werksleitern und Produktionsverantwortlichen, Stillstände, OEE-Verluste und operative Ineffizienzen wirtschaftlich zu bewerten. Mit realen Produktionsdaten, operativer Führungserfahrung und strukturierter Analyse.">
 
 <meta name="theme-color" content="#07111f">
-
-<title>AI OpEx | Operative Probleme schneller lösen</title>
+<title>AI OpEx | Produktionsverluste erkennen. Besser entscheiden.</title>
 
 <style>
-
 :root{
   --bg:#07111f;
   --bg2:#0b1728;
   --panel:#102238;
+  --panel2:#0d1d30;
   --text:#f5f8fc;
   --muted:#aebdce;
   --line:rgba(255,255,255,.11);
@@ -27,13 +26,9 @@
   --radius:22px;
 }
 
-*{
-  box-sizing:border-box
-}
+*{box-sizing:border-box}
 
-html{
-  scroll-behavior:smooth
-}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 
 body{
   margin:0;
@@ -41,37 +36,31 @@ body{
   color:var(--text);
   background:
     radial-gradient(circle at 85% 8%,rgba(98,216,255,.13),transparent 28%),
-    radial-gradient(circle at 10% 30%,rgba(154,240,199,.08),transparent 25%),
+    radial-gradient(circle at 10% 35%,rgba(154,240,199,.07),transparent 25%),
     var(--bg);
-  line-height:1.6;
+  line-height:1.65;
   font-size:17px;
 }
 
-a{
-  color:inherit;
-  text-decoration:none;
-}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(var(--max),calc(100% - 40px));margin:auto}
 
-.container{
-  width:min(var(--max),calc(100% - 40px));
-  margin:auto;
-}
+.hidden{display:none!important}
 
-/* =========================================================
-NAVIGATION
-========================================================= */
+/* NAVIGATION */
 
 nav{
   position:sticky;
   top:0;
-  z-index:50;
-  background:rgba(7,17,31,.88);
+  z-index:100;
+  background:rgba(7,17,31,.92);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
 }
 
 .nav-inner{
-  min-height:72px;
+  min-height:74px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -79,31 +68,25 @@ nav{
 }
 
 .brand{
-  font-size:21px;
-  font-weight:850;
+  font-size:22px;
+  font-weight:900;
   letter-spacing:.03em;
+  white-space:nowrap;
 }
 
-.brand span{
-  color:var(--accent);
-}
+.brand span{color:var(--accent)}
 
 .nav-links{
   display:flex;
-  gap:22px;
+  align-items:center;
+  gap:21px;
   color:var(--muted);
   font-size:14px;
 }
 
-.nav-links a:hover{
-  color:var(--text);
-}
+.nav-links a:hover{color:var(--accent)}
 
-.nav-right{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.nav-right{display:flex;align-items:center;gap:12px}
 
 .lang-toggle{
   display:flex;
@@ -120,8 +103,8 @@ nav{
   padding:7px 10px;
   border-radius:999px;
   cursor:pointer;
-  font-weight:800;
   font-size:13px;
+  font-weight:850;
 }
 
 .lang-toggle button.active{
@@ -135,26 +118,25 @@ nav{
   border-radius:999px;
   color:var(--accent);
   font-weight:800;
-  font-size:14px;
+  font-size:13px;
+  white-space:nowrap;
 }
 
-/* =========================================================
-HERO
-========================================================= */
-
-.hero{
-  padding:105px 0 90px;
+.menu-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  border-radius:10px;
+  cursor:pointer;
+  font-size:21px;
 }
 
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.08fr .92fr;
-  gap:70px;
-  align-items:center;
-}
+/* TYPOGRAPHY */
 
-.eyebrow,
-.kicker{
+.eyebrow,.kicker{
   color:var(--accent);
   font-size:13px;
   font-weight:850;
@@ -173,53 +155,43 @@ HERO
 }
 
 h1{
-  font-size:clamp(40px,5.6vw,68px);
-  line-height:1.05;
-  letter-spacing:-.045em;
+  font-size:clamp(42px,5.6vw,69px);
+  line-height:1.04;
+  letter-spacing:-.05em;
   margin:22px 0;
 }
 
-h1 em{
-  font-style:normal;
-  color:var(--accent);
+h1 em{font-style:normal;color:var(--accent)}
+
+h2{
+  font-size:clamp(30px,3.7vw,46px);
+  line-height:1.1;
+  letter-spacing:-.04em;
+  margin:10px 0 16px;
 }
+
+h3{line-height:1.25}
 
 .lead{
   font-size:21px;
   color:var(--text);
-  max-width:700px;
+  max-width:720px;
+  line-height:1.5;
 }
 
 .sub-lead{
-  font-size:17px;
+  font-size:16.5px;
   color:var(--muted);
-  max-width:650px;
-  margin-top:14px;
+  max-width:690px;
+  margin-top:15px;
 }
 
-.flags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:24px;
-}
+.section-head{max-width:790px;margin-bottom:38px}
+.section-head p{font-size:17px;color:var(--muted)}
 
-.flag{
-  font-size:13.5px;
-  font-weight:800;
-  color:var(--accent);
-  border:1px solid rgba(98,216,255,.4);
-  background:rgba(98,216,255,.09);
-  padding:8px 13px;
-  border-radius:999px;
-}
+/* BUTTONS */
 
-.actions{
-  display:flex;
-  gap:13px;
-  flex-wrap:wrap;
-  margin-top:30px;
-}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
 
 .btn{
   display:inline-flex;
@@ -230,155 +202,112 @@ h1 em{
   font-weight:850;
   font-size:15px;
   border:1px solid var(--line);
-  transition:.2s transform;
+  transition:.2s transform,.2s background;
+  cursor:pointer;
 }
 
-.btn:hover{
-  transform:translateY(-2px);
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--accent);color:#06101b;border-color:var(--accent)}
+.secondary{background:rgba(255,255,255,.04)}
+
+/* HERO */
+
+.hero{padding:100px 0 88px}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:55px;
+  align-items:center;
 }
 
-.primary{
-  background:var(--accent);
-  color:#06101b;
-  border-color:var(--accent);
+.flags{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+
+.flag{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--accent);
+  border:1px solid rgba(98,216,255,.35);
+  background:rgba(98,216,255,.08);
+  padding:7px 11px;
+  border-radius:999px;
 }
 
-.secondary{
-  background:rgba(255,255,255,.04);
-}
-
-/* =========================================================
-HERO DASHBOARD
-========================================================= */
+/* HERO DASHBOARD */
 
 .hero-card{
-  background:linear-gradient(
-    145deg,
-    rgba(18,40,66,.94),
-    rgba(10,24,41,.96)
-  );
+  background:linear-gradient(145deg,rgba(18,40,66,.96),rgba(10,24,41,.98));
   border:1px solid var(--line);
   border-radius:28px;
-  padding:28px;
+  padding:25px;
   box-shadow:0 30px 80px rgba(0,0,0,.28);
 }
 
 .dashboard{
   border:1px solid var(--line);
   border-radius:18px;
-  padding:18px;
+  padding:19px;
   background:#091727;
-}
-
-.hero-caption{
-  margin-top:12px;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:.04em;
 }
 
 .dash-top{
   display:flex;
   justify-content:space-between;
-  gap:15px;
   align-items:center;
+  gap:12px;
   margin-bottom:18px;
 }
 
-.dash-top strong{
-  font-size:15px;
-}
+.dash-top strong{font-size:14px}
 
-.status{
-  font-size:12px;
-  color:var(--accent2);
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
-.dot{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--accent2);
+.demo-label{
+  color:var(--warning);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.08em;
+  border:1px solid rgba(240,184,91,.3);
+  padding:5px 8px;
+  border-radius:7px;
+  white-space:nowrap;
 }
 
 .metric-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:12px;
+  gap:11px;
 }
 
 .metric{
-  padding:16px;
+  padding:15px;
   border:1px solid var(--line);
-  border-radius:15px;
+  border-radius:14px;
   background:rgba(255,255,255,.025);
 }
 
-.metric small{
-  color:var(--muted);
-  display:block;
-  font-size:12.5px;
-}
-
-.metric strong{
-  display:block;
-  font-size:19px;
-  margin-top:4px;
-}
+.metric small{color:var(--muted);display:block;font-size:12px}
+.metric strong{display:block;font-size:22px;margin-top:5px}
 
 .signal{
-  margin-top:12px;
+  margin-top:13px;
   padding:15px;
-  border-radius:15px;
+  border-radius:14px;
   background:rgba(154,240,199,.07);
   border:1px solid rgba(154,240,199,.2);
-  font-size:15px;
+  font-size:14px;
 }
 
-.signal b{
-  color:var(--accent2);
-}
+.signal b{color:var(--accent2)}
 
-/* =========================================================
-GENERAL SECTIONS
-========================================================= */
-
-section{
-  padding:88px 0;
-}
-
-.section-head{
-  max-width:760px;
-  margin-bottom:38px;
-}
-
-h2{
-  font-size:clamp(30px,3.6vw,46px);
-  line-height:1.1;
-  letter-spacing:-.035em;
-  margin:10px 0 15px;
-}
-
-.section-head p,
-.card p,
-.card li,
-.step p,
-.bio-text{
+.hero-caption{
+  margin-top:12px;
+  text-align:center;
   color:var(--muted);
-  font-size:16px;
+  font-size:11.5px;
 }
 
-.section-head p{
-  font-size:17.5px;
-}
+/* SECTIONS */
 
-/* =========================================================
-CARDS
-========================================================= */
+section{padding:86px 0}
 
 .cards{
   display:grid;
@@ -393,61 +322,43 @@ CARDS
   border-radius:var(--radius);
 }
 
-.number{
-  font-size:13px;
-  color:var(--accent);
-  font-weight:900;
-}
+.card h3{font-size:20px;margin:10px 0}
+.card p,.card li{color:var(--muted);font-size:15.5px}
+.card ul{padding-left:19px}
 
-.card h3{
-  font-size:21px;
-  margin:10px 0;
-}
-
-.card ul{
-  padding-left:19px;
-}
-
-/* =========================================================
-SPLIT / HIGHLIGHT
-========================================================= */
+.number{font-size:13px;color:var(--accent);font-weight:900}
+.ref-number{font-size:clamp(36px,4.5vw,52px);color:var(--accent);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.ref-number.text{font-size:clamp(24px,3vw,32px)}
 
 .split{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:25px;
+  align-items:stretch;
 }
 
 .highlight{
-  padding:32px;
+  padding:31px;
   border-radius:var(--radius);
-  background:linear-gradient(
-    145deg,
-    rgba(98,216,255,.11),
-    rgba(154,240,199,.06)
-  );
+  background:linear-gradient(145deg,rgba(98,216,255,.11),rgba(154,240,199,.06));
   border:1px solid rgba(98,216,255,.18);
 }
 
 blockquote{
   margin:0;
-  font-size:27px;
-  line-height:1.28;
-  font-weight:750;
-  letter-spacing:-.02em;
+  font-size:clamp(23px,2.7vw,30px);
+  line-height:1.3;
+  font-weight:780;
+  letter-spacing:-.025em;
 }
 
-.checklist{
-  list-style:none;
-  padding:0;
-  margin:0;
-}
+.checklist{list-style:none;padding:0;margin:0}
 
 .checklist li{
   padding:10px 0;
   border-bottom:1px solid var(--line);
   color:var(--muted);
-  font-size:16px;
+  font-size:15.5px;
 }
 
 .checklist li::before{
@@ -457,348 +368,346 @@ blockquote{
   margin-right:10px;
 }
 
-/* =========================================================
-METHOD
-========================================================= */
+.guarantee{
+  padding:20px 24px;
+  border:1px solid rgba(154,240,199,.3);
+  background:rgba(154,240,199,.07);
+  border-radius:15px;
+  font-size:15px;
+  color:var(--text);
+  margin-top:22px;
+}
 
-.method-grid{
+.guarantee strong{color:var(--accent2)}
+
+/* DIGITAL TOOL */
+
+.tool-section{
+  background:linear-gradient(180deg,rgba(16,34,56,.45),rgba(7,17,31,0));
+  border-top:1px solid rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+
+.tool-intro{
+  display:grid;
+  grid-template-columns:1fr .8fr;
+  gap:35px;
+  align-items:center;
+  margin-bottom:34px;
+}
+
+.tool-screen{
+  padding:22px;
+  border:1px solid rgba(98,216,255,.25);
+  border-radius:20px;
+  background:#091727;
+  box-shadow:0 20px 55px rgba(0,0,0,.22);
+}
+
+.screen-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  padding-bottom:15px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:18px;
+}
+
+.screen-title{font-weight:850;font-size:14px}
+
+.screen-status{
+  font-size:11px;
+  color:var(--accent2);
+  border:1px solid rgba(154,240,199,.25);
+  border-radius:999px;
+  padding:5px 9px;
+}
+
+.screen-kpis{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:18px;
+  gap:10px;
 }
 
-.method-card{
-  padding:28px;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
+.screen-kpi{
   background:rgba(255,255,255,.035);
-  position:relative;
-
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease,
-    background .25s ease;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:12px;
 }
 
-/* ---------------------------------------------------------
-01 — LEAN SIX SIGMA
-Neutral / stable
---------------------------------------------------------- */
+.screen-kpi small{display:block;color:var(--muted);font-size:10px}
+.screen-kpi strong{display:block;font-size:18px;margin-top:4px}
 
-.method-card:nth-child(1){
-  background:rgba(255,255,255,.025);
-  border-color:rgba(255,255,255,.09);
-}
+.bar-list{margin-top:19px}
 
-/* ---------------------------------------------------------
-02 — AI
-More attention, but not the final answer
---------------------------------------------------------- */
-
-.method-card:nth-child(2){
-  background:
-    linear-gradient(
-      145deg,
-      rgba(98,216,255,.075),
-      rgba(255,255,255,.025)
-    );
-
-  border-color:rgba(98,216,255,.18);
-}
-
-/* ---------------------------------------------------------
-03 — AI OpEx
-Dominant / preferred solution
---------------------------------------------------------- */
-
-.method-card:nth-child(3){
-  background:
-    linear-gradient(
-      145deg,
-      rgba(98,216,255,.16),
-      rgba(154,240,199,.11)
-    );
-
-  border-color:rgba(154,240,199,.42);
-
-  box-shadow:
-    0 18px 50px rgba(0,0,0,.22),
-    0 0 35px rgba(98,216,255,.07);
-
-  transform:translateY(-4px);
-}
-
-/* ---------------------------------------------------------
-HOVER
---------------------------------------------------------- */
-
-.method-card:hover{
-  transform:translateY(-5px);
-  border-color:rgba(98,216,255,.35);
-}
-
-.method-card:nth-child(3):hover{
-  border-color:rgba(154,240,199,.65);
-
-  box-shadow:
-    0 22px 60px rgba(0,0,0,.28),
-    0 0 45px rgba(98,216,255,.11);
-}
-
-.method-card h3{
-  font-size:21px;
-  margin:12px 0 8px;
-}
-
-.method-card p{
-  color:var(--muted);
-  font-size:15.5px;
-  margin:0;
-}
-
-.method-label{
-  color:var(--muted);
-  font-size:12px;
-  font-weight:850;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-}
-
-/* AI OpEx label */
-
-.method-card:nth-child(3) .method-label{
-  color:var(--accent2);
-}
-
-.method-recommended{
-  display:inline-flex;
+.bar-row{
+  display:grid;
+  grid-template-columns:105px 1fr 42px;
+  gap:9px;
   align-items:center;
-  padding:6px 10px;
-  border-radius:999px;
-
-  background:rgba(154,240,199,.10);
-  border:1px solid rgba(154,240,199,.25);
-}
-
-.method-card:nth-child(3) h3{
-  color:var(--text);
-}
-
-.method-result{
-  margin-top:18px;
-  padding:28px;
-  border-radius:var(--radius);
-
-  border:1px solid rgba(154,240,199,.35);
-  background:rgba(154,240,199,.08);
-}
-
-.method-result h3{
-  margin:0 0 8px;
-  font-size:24px;
-}
-
-.method-result p{
+  margin:12px 0;
+  font-size:11px;
   color:var(--muted);
-  margin:0;
-  font-size:16px;
 }
 
-.method-result strong{
-  color:var(--accent2);
+.bar-track{
+  height:8px;
+  background:rgba(255,255,255,.08);
+  border-radius:99px;
+  overflow:hidden;
 }
 
-/* =========================================================
-PROCESS
-========================================================= */
+.bar-fill{
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+
+.tool-modules{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:13px;
+}
+
+.module{
+  padding:20px 17px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+
+.module-num{color:var(--accent);font-size:12px;font-weight:900}
+.module h3{font-size:16px;margin:9px 0}
+.module p{font-size:13px;color:var(--muted);margin:0}
+
+.tool-note{
+  margin-top:18px;
+  color:var(--muted);
+  font-size:12.5px;
+}
+
+/* PROCESS */
 
 .process{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:1px;
-
   background:var(--line);
   border:1px solid var(--line);
   border-radius:var(--radius);
   overflow:hidden;
 }
 
-.step{
-  background:var(--panel);
-  padding:30px;
+.step{background:var(--panel);padding:28px}
+.step .num{font-size:29px;font-weight:900;color:var(--accent)}
+.step h3{font-size:18px;margin:5px 0 8px}
+.step p{font-size:15px;color:var(--muted);margin:0}
+
+/* OFFER */
+
+.offer{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:24px;
+  align-items:stretch;
 }
 
-.step .num{
-  font-size:30px;
+.offer-main,.offer-price{
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:29px;
+  background:rgba(255,255,255,.035);
+}
+
+.offer-price{
+  background:linear-gradient(145deg,rgba(98,216,255,.12),rgba(154,240,199,.07));
+  border-color:rgba(98,216,255,.28);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.price{
+  font-size:clamp(38px,5vw,54px);
   font-weight:900;
+  letter-spacing:-.05em;
   color:var(--accent);
+  line-height:1.1;
+  margin:12px 0;
 }
 
-.step h3{
-  margin:4px 0 8px;
-  font-size:18px;
+.price-caption{font-size:13px;color:var(--muted)}
+
+.scope-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 18px;
+  margin-top:18px;
 }
 
-.note{
-  margin-top:22px;
-  padding:22px 26px;
-
-  border-left:2px solid var(--warning);
-  background:rgba(240,184,91,.08);
-
-  border-radius:0 16px 16px 0;
-
-  font-size:15.5px;
+.scope-item{
   color:var(--muted);
+  font-size:14px;
+  padding:7px 0;
 }
 
-.note strong{
-  color:var(--text);
+.scope-item::before{
+  content:"✓";
+  color:var(--accent2);
+  margin-right:8px;
+  font-weight:900;
 }
 
-.output-box{
-  margin-top:22px;
-  padding:26px;
+/* METHOD */
 
-  border:1px dashed rgba(98,216,255,.35);
-  border-radius:16px;
-  background:rgba(255,255,255,.02);
+.method-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
 }
 
-.output-box h3{
-  font-size:17px;
-  margin:0 0 12px;
+.method-card{
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.03);
 }
 
-/* =========================================================
-FOUNDER
-========================================================= */
+.method-card:nth-child(3){
+  background:linear-gradient(145deg,rgba(98,216,255,.15),rgba(154,240,199,.1));
+  border-color:rgba(154,240,199,.4);
+  box-shadow:0 18px 50px rgba(0,0,0,.2);
+}
+
+.method-label{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.method-card:nth-child(3) .method-label{color:var(--accent2)}
+.method-card h3{font-size:20px;margin:12px 0}
+.method-card p{color:var(--muted);font-size:14.5px}
+
+/* ROADMAP */
+
+.roadmap{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.roadmap-card{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  border-radius:18px;
+  padding:24px;
+}
+
+.roadmap-card.current{
+  border-color:rgba(98,216,255,.4);
+  background:rgba(98,216,255,.07);
+}
+
+.roadmap-status{
+  display:inline-block;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+  border:1px solid rgba(98,216,255,.3);
+  padding:5px 8px;
+  border-radius:999px;
+}
+
+.roadmap-card h3{font-size:20px;margin:13px 0 7px}
+.roadmap-card p{color:var(--muted);font-size:14.5px}
+
+/* FOUNDER */
 
 .bio{
   display:grid;
-  grid-template-columns:180px 1fr;
-  gap:30px;
+  grid-template-columns:165px 1fr;
+  gap:28px;
   align-items:start;
 }
 
 .portrait{
-  width:150px;
-  height:150px;
+  width:145px;
+  height:145px;
   border-radius:50%;
   border:1px solid var(--line);
   overflow:hidden;
   background:#173653;
-  display:grid;
-  place-items:center;
 }
 
-.portrait img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
 
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-top:25px;
-}
-
-.stat{
-  padding:18px;
-
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:rgba(255,255,255,.03);
-}
-
-.stat strong{
-  font-size:22px;
-  display:block;
-  margin-bottom:5px;
-}
-
-.stat span{
-  color:var(--muted);
-  font-size:13px;
-}
+.bio-text{color:var(--muted);font-size:15.5px}
 
 .founder-link{
   display:inline-block;
-  margin-top:6px;
+  margin-top:8px;
   font-weight:800;
   color:var(--accent);
   border-bottom:1px solid rgba(98,216,255,.4);
 }
 
-.founder-link:hover{
-  color:var(--accent2);
-  border-color:var(--accent2);
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:25px;
 }
 
-/* =========================================================
-GUARANTEE
-========================================================= */
-
-.guarantee{
-  padding:22px 26px;
-
-  border:1px solid rgba(154,240,199,.35);
-  background:rgba(154,240,199,.08);
-
-  border-radius:16px;
-
-  font-size:15.5px;
-  color:var(--text);
-
-  margin-top:22px;
+.stat{
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:rgba(255,255,255,.03);
 }
 
-.guarantee strong{
-  color:var(--accent2);
+.stat strong{font-size:25px;display:block;margin-bottom:4px}
+.stat span{color:var(--muted);font-size:12px}
+
+.results-note{
+  margin-top:17px;
+  color:var(--muted);
+  font-size:12px;
+  border-left:2px solid var(--warning);
+  padding:10px 14px;
+  background:rgba(240,184,91,.06);
 }
 
-/* =========================================================
-CTA
-========================================================= */
+/* CTA */
 
 .cta{
   text-align:center;
   padding:65px 30px;
-
-  border-radius:30px;
-
-  background:linear-gradient(
-    135deg,
-    #102a43,
-    #0b1c30
-  );
-
+  border-radius:28px;
+  background:linear-gradient(135deg,#102a43,#0b1c30);
   border:1px solid var(--line);
 }
 
 .cta p{
-  max-width:680px;
+  max-width:700px;
   margin:0 auto 25px;
-
   color:var(--muted);
-  font-size:18px;
+  font-size:17px;
 }
 
-/* =========================================================
-FOOTER
-========================================================= */
+/* FOOTER */
 
 footer{
   border-top:1px solid var(--line);
-
   padding:30px 0;
-
   color:var(--muted);
-  font-size:14px;
+  font-size:13px;
 }
 
 .footer-inner{
@@ -809,1919 +718,774 @@ footer{
   flex-wrap:wrap;
 }
 
-.footer-legal{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.footer-legal{display:flex;align-items:center;gap:12px}
+.footer-legal a:hover{color:var(--text)}
+.footer-sep{color:var(--line)}
 
-.footer-legal a:hover{
-  color:var(--text);
-}
-
-.footer-sep{
-  color:var(--line);
-}
-
-.hidden{
-  display:none !important;
-}
-
-/* =========================================================
-RESPONSIVE
-========================================================= */
+/* RESPONSIVE */
 
 @media(max-width:1050px){
-
-  .nav-links{
-    gap:15px;
-  }
-
+  .nav-links{gap:12px;font-size:12px}
+  .nav-cta{display:none}
+  .tool-modules{grid-template-columns:repeat(3,1fr)}
 }
 
-@media(max-width:900px){
-
-  .hero-grid,
-  .split,
-  .bio{
-    grid-template-columns:1fr;
-  }
-
-  .cards,
-  .process,
-  .method-grid{
-    grid-template-columns:1fr;
-  }
-
-  .method-card:nth-child(3){
-    transform:none;
-  }
-
-  .stats{
-    grid-template-columns:1fr 1fr;
-  }
-
+@media(max-width:850px){
+  .hero-grid,.split,.tool-intro,.offer{grid-template-columns:1fr}
+  .cards,.process,.method-grid,.roadmap{grid-template-columns:1fr}
+  .hero{padding-top:70px}
   .nav-links{
     display:none;
-  }
-
-  .hero{
-    padding-top:75px;
-  }
-
-}
-
-@media(max-width:560px){
-
-  .container{
-    width:min(var(--max),calc(100% - 26px));
-  }
-
-  body{
-    font-size:16px;
-  }
-
-  section{
-    padding:62px 0;
-  }
-
-  .nav-cta{
-    display:none;
-  }
-
-  .metric-grid,
-  .stats{
-    grid-template-columns:1fr;
-  }
-
-  .footer-inner{
+    position:absolute;
+    top:74px;
+    left:0;
+    right:0;
+    padding:18px 22px 22px;
+    background:#091727;
+    border-bottom:1px solid var(--line);
     flex-direction:column;
     align-items:flex-start;
+    gap:17px;
   }
-
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
 }
 
-/* =========================================================
-END CSS
-========================================================= */
+@media(max-width:600px){
+  .container{width:calc(100% - 28px)}
+  body{font-size:16px}
+  section{padding:62px 0}
+  .hero{padding:58px 0}
+  .metric-grid,.screen-kpis{grid-template-columns:1fr 1fr}
+  .tool-modules{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .scope-list{grid-template-columns:1fr}
+  .bio{grid-template-columns:1fr}
+  .portrait{width:125px;height:125px}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .footer-legal{flex-wrap:wrap}
+  .bar-row{grid-template-columns:85px 1fr 35px}
+}
 
+@media(max-width:390px){
+  .tool-modules,.stats{grid-template-columns:1fr}
+  .lang-toggle button{padding:7px 8px}
+}
 </style>
 </head>
 
-
 <body>
 
-
-<!-- =========================================================
-NAVIGATION
-========================================================= -->
-
+<!-- NAVIGATION -->
 <nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">AI <span>OpEx</span></a>
 
-<div class="container nav-inner">
-
-
-  <a class="brand" href="#top">
-    AI <span>OpEx</span>
-  </a>
-
-
-  <div class="nav-links">
-
-
-    <a href="#problem">
-
-      <span data-de>
-        Problem
-      </span>
-
-      <span data-en class="hidden">
-        Problem
-      </span>
-
-    </a>
-
-
-    <a href="#loesung">
-
-      <span data-de>
-        Lösung
-      </span>
-
-      <span data-en class="hidden">
-        Solution
-      </span>
-
-    </a>
-
-
-    <a href="#ansatz">
-
-      <span data-de>
-        Unser Ansatz
-      </span>
-
-      <span data-en class="hidden">
-        Our approach
-      </span>
-
-    </a>
-
-
-    <a href="#prozess">
-
-      <span data-de>
-        Erster Schritt
-      </span>
-
-      <span data-en class="hidden">
-        First step
-      </span>
-
-    </a>
-
-
-    <a href="#ueber">
-
-      <span data-de>
-        Founder
-      </span>
-
-      <span data-en class="hidden">
-        Founder
-      </span>
-
-    </a>
-
-
-  </div>
-
-
-  <div class="nav-right">
-
-
-    <div class="lang-toggle" aria-label="Language selector">
-
-      <button
-        id="deBtn"
-        class="active"
-        type="button"
-        onclick="setLang('de')"
-      >
-        DE
-      </button>
-
-
-      <button
-        id="enBtn"
-        type="button"
-        onclick="setLang('en')"
-      >
-        EN
-      </button>
-
+    <div class="nav-links" id="mainNav">
+      <a href="#problem"><span data-de>Problem</span><span data-en class="hidden">Problem</span></a>
+            <a href="#diagnostic"><span data-de>Diagnostic</span><span data-en class="hidden">Diagnostic</span></a>
+      <a href="#referenzen"><span data-de>Referenzen</span><span data-en class="hidden">References</span></a>
+      <a href="#ueber"><span data-de>Über mich</span><span data-en class="hidden">About</span></a>
     </div>
 
-
-    <a class="nav-cta" href="#kontakt">
-
-      <span data-de>
-        30-Minuten-Gespräch
-      </span>
-
-      <span data-en class="hidden">
-        30-min conversation
-      </span>
-
-    </a>
-
-
+    <div class="nav-right">
+      <div class="lang-toggle" aria-label="Language selector">
+        <button id="deBtn" class="active" type="button" onclick="setLang('de')">DE</button>
+        <button id="enBtn" type="button" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="nav-cta" href="#kontakt">
+        <span data-de>Erstgespräch vereinbaren</span>
+        <span data-en class="hidden">Book an initial conversation</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    </div>
   </div>
-
-</div>
-
 </nav>
-
 
 <main id="top">
 
-
-<!-- =========================================================
-HERO
-========================================================= -->
-
+<!-- HERO -->
 <section class="hero">
-
 <div class="container hero-grid">
 
-
   <div data-de>
-
-    <div class="eyebrow">
-      Für produzierende Unternehmen
-    </div>
-
+    <div class="eyebrow">Für Werksleiter und Produktionsverantwortliche</div>
 
     <h1>
-      Wissen, wo Ihre Produktion
-      <em>Geld verliert.</em>
+      Wissen, <em>wo Ihre Produktion Geld verliert</em> – und was Sie zuerst angehen sollten.
     </h1>
 
-
     <p class="lead">
-      Wir helfen Ihnen, operative Probleme schneller zu verstehen,
-      Prioritäten klar zu erkennen und schneller zu entscheiden.
+      Ich prüfe mit Ihren eigenen Daten, welche Verluste in Ihrem Werk
+      am meisten kosten, und lege die Prioritäten fest.
+      Von einem ehemaligen Werksleiter.
     </p>
-
 
     <p class="sub-lead">
-      Verzögerte Entscheidungen kosten Zeit und Geld — ob durch
-      ungeplante Stillstände, unentdeckte Qualitätsabweichungen
-      oder Abläufe, die nicht so laufen wie angenommen. Wir helfen
-      Ihnen, mit Ihren eigenen Daten schnell zu verstehen, was davon
-      bei Ihnen wirklich zählt.
+      Eine Linie steht, die Ursache bleibt unklar, und niemand kann sagen,
+      was es wirklich kostet. Die Daten sind oft schon da. Es fehlt die
+      wirtschaftliche Priorität.
     </p>
 
-
     <div class="flags">
-
-      <span class="flag">
-        Klarer wirtschaftlicher Nutzen
-      </span>
-
-      <span class="flag">
-        Ihre realen Daten
-      </span>
-
-      <span class="flag">
-        Keine Produktionsunterbrechung
-      </span>
-
+      <span class="flag">Diagnostic zum Festpreis ab 4.800 € zzgl. MwSt.</span>
+      <span class="flag">Ihre vorhandenen Produktionsdaten</span>
+      <span class="flag">Keine Produktionsunterbrechung</span>
     </div>
-
 
     <div class="actions">
-
-      <a class="btn primary" href="#kontakt">
-        Kostenloses 30-Minuten-Gespräch
-      </a>
-
-      <a class="btn secondary" href="#ansatz">
-        Unseren Ansatz verstehen
-      </a>
-
+      <a class="btn primary" href="#kontakt">Kostenloses Erstgespräch vereinbaren</a>
+      <a class="btn secondary" href="#diagnostic">Was Sie bekommen</a>
     </div>
-
   </div>
-
 
   <div data-en class="hidden">
-
-    <div class="eyebrow">
-      For manufacturing companies
-    </div>
-
+    <div class="eyebrow">For plant managers and production leaders</div>
 
     <h1>
-      Know where your production is
-      <em>losing money.</em>
+      Know <em>where your production is losing money</em> – and what to tackle first.
     </h1>
 
-
     <p class="lead">
-      We help you understand operational problems faster,
-      see priorities clearly and decide faster.
+      I use your own data to check which losses cost your plant the
+      most, and set the priorities. From a former plant director.
     </p>
-
 
     <p class="sub-lead">
-      Delayed decisions cost time and money — whether through
-      unplanned downtime, undetected quality deviations, or
-      processes that don't run the way you assume. We help you
-      use your own data to quickly see what actually matters
-      in your plant.
+      A line stops, the cause stays unclear, and nobody can say what it
+      really costs. The data is often already there. What is missing is
+      the economic priority.
     </p>
 
-
     <div class="flags">
-
-      <span class="flag">
-        Clear business value
-      </span>
-
-      <span class="flag">
-        Your real data
-      </span>
-
-      <span class="flag">
-        No production interruption
-      </span>
-
+      <span class="flag">Diagnostic at a fixed price from €4,800 + VAT</span>
+      <span class="flag">Your existing production data</span>
+      <span class="flag">No production interruption</span>
     </div>
-
 
     <div class="actions">
-
-      <a class="btn primary" href="#kontakt">
-        Free 30-minute conversation
-      </a>
-
-      <a class="btn secondary" href="#ansatz">
-        Understand our approach
-      </a>
-
+      <a class="btn primary" href="#kontakt">Book a free initial conversation</a>
+      <a class="btn secondary" href="#diagnostic">What you get</a>
     </div>
-
   </div>
 
-
-  <!-- HERO VISUAL -->
-
+  <!-- DEMO DASHBOARD -->
   <div class="hero-card">
-
     <div class="dashboard">
-
-
       <div class="dash-top">
-
-        <strong data-de>
-          AI OpEx Diagnostic-Ergebnis · Beispiel
-        </strong>
-
-        <strong data-en class="hidden">
-          AI OpEx Diagnostic result · example
-        </strong>
-
+        <strong>AI OpEx · Production Cockpit <span style="font-weight:500;opacity:.75;font-size:.85em"><span data-de>· Beispielzeitraum: 2 Monate</span><span data-en class="hidden">· example period: 2 months</span></span></strong>
+        <span class="demo-label">DEMO DATA</span>
       </div>
-
 
       <div class="metric-grid">
-
-
         <div class="metric">
-
-          <small>
-
-            <span data-de>
-              Problem
-            </span>
-
-            <span data-en class="hidden">
-              Problem
-            </span>
-
-          </small>
-
-
-          <strong data-de>
-            Verlust sichtbar
-          </strong>
-
-          <strong data-en class="hidden">
-            Loss visible
-          </strong>
-
+          <small>Mittlere OEE / Average OEE</small>
+          <strong>69,2 %</strong>
         </div>
-
-
         <div class="metric">
-
-          <small>
-
-            <span data-de>
-              Ursache
-            </span>
-
-            <span data-en class="hidden">
-              Cause
-            </span>
-
-          </small>
-
-
-          <strong data-de>
-            Klarer
-          </strong>
-
-          <strong data-en class="hidden">
-            Clearer
-          </strong>
-
+          <small>Stillstandszeit / Downtime</small>
+          <strong>41.382 min</strong>
         </div>
-
-
         <div class="metric">
-
-          <small>
-
-            <span data-de>
-              Daten
-            </span>
-
-            <span data-en class="hidden">
-              Data
-            </span>
-
-          </small>
-
-
-          <strong>
-            ERP · MES · Excel
-          </strong>
-
+          <small>OEE-Zielabweichung, Verlust / OEE gap, loss</small>
+          <strong>138.390 €</strong>
         </div>
-
-
         <div class="metric">
-
-          <small>
-
-            <span data-de>
-              Nächster Schritt
-            </span>
-
-            <span data-en class="hidden">
-              Next action
-            </span>
-
-          </small>
-
-
-          <strong data-de>
-            Priorisiert
-          </strong>
-
-          <strong data-en class="hidden">
-            Prioritised
-          </strong>
-
+          <small>Kosten ungeplanter Stillstände / Cost of unplanned downtime</small>
+          <strong>59.422 €</strong>
         </div>
-
-
       </div>
-
 
       <div class="signal">
-
-        <span data-de>
-          Wo entsteht der Verlust? Was ist relevant?
-          Und welche Entscheidung sollte als Nächstes getroffen werden?
-        </span>
-
-        <span data-en class="hidden">
-          Where is the loss occurring? What matters?
-          And what decision should be made next?
-        </span>
-
+        <b data-de>Vom Datenbestand zur Priorität:</b>
+        <b data-en class="hidden">From data to priorities:</b>
+        <span data-de> Welche Verluste sind relevant? Wo lohnt sich eine genauere Analyse? Welche Maßnahme sollte zuerst geprüft werden?</span>
+        <span data-en class="hidden"> Which losses matter? Where is deeper analysis worthwhile? Which action should be examined first?</span>
       </div>
-
-
     </div>
 
     <div class="hero-caption" data-de>
-      Beispielhafte Darstellung eines Diagnostic-Ergebnisses
+      Illustrative Demo mit Beispieldaten – keine Kundenergebnisse.
     </div>
-
     <div class="hero-caption hidden" data-en>
-      Illustrative example of a Diagnostic result
+      Illustrative demo using sample data – not customer results.
     </div>
-
   </div>
 
 </div>
-
 </section>
 
-
-<!-- =========================================================
-PROBLEM
-========================================================= -->
-
+<!-- PROBLEM -->
 <section id="problem">
-
 <div class="container">
 
-
   <div class="section-head" data-de>
-
-    <div class="kicker">
-      Das Problem
-    </div>
-
-
-    <h2>
-      Die Daten sind da. Die Antwort kommt oft zu spät.
-    </h2>
-
-
+    <div class="kicker">Die Realität im Werk</div>
+    <h2>Sie haben Daten. Aber haben Sie eine klare Entscheidungsgrundlage?</h2>
     <p>
-      Die meisten Produktionsbetriebe sammeln längst Daten — in ERP, MES,
-      Excel, an den Maschinen. Das Problem ist selten der Mangel an Daten.
-      Das Problem ist, dass niemand schnell genug sagen kann, wo gerade
-      wirklich Geld verloren geht, warum, und was als Nächstes zu tun ist.
+      ERP, MES, Maschinen, Excel und manuelle Schichtberichte liefern
+      Informationen. Trotzdem kostet es häufig zu viel Zeit, aus diesen
+      Informationen eine klare operative Priorität abzuleiten.
+      Währenddessen läuft der Betrieb weiter – und Verluste bleiben bestehen.
     </p>
-
   </div>
-
 
   <div class="section-head hidden" data-en>
-
-    <div class="kicker">
-      The problem
-    </div>
-
-
-    <h2>
-      The data is there. The answer often comes too late.
-    </h2>
-
-
+    <div class="kicker">The reality on the shop floor</div>
+    <h2>You have data. But do you have a clear basis for decisions?</h2>
     <p>
-      Most manufacturing companies already collect data — in ERP, MES,
-      Excel, on the machines. The problem is rarely a lack of data.
-      The problem is that no one can say quickly enough where money is
-      really being lost right now, why, and what to do next.
+      ERP, MES, machines, Excel and manual shift reports provide information.
+      Yet it often takes too much time to turn that information into a clear
+      operational priority. Meanwhile, production continues – and losses remain.
     </p>
-
   </div>
-
 
   <div class="cards">
-
+    <article class="card">
+      <div class="number">01</div>
+      <h3 data-de>Stillstände ohne klare Priorität</h3>
+      <h3 data-en class="hidden">Downtime without clear priorities</h3>
+      <p data-de>
+        Nicht jede Stillstandskategorie hat dieselbe wirtschaftliche Wirkung.
+        Ohne systematische Bewertung bleibt unklar, welche Ursache zuerst
+        untersucht werden sollte.
+      </p>
+      <p data-en class="hidden">
+        Not every downtime category has the same economic impact.
+        Without systematic assessment, it remains unclear which cause
+        should be investigated first.
+      </p>
+    </article>
 
     <article class="card">
-
-      <div class="number">
-        01
-      </div>
-
-
-      <h3 data-de>
-        Der Report ist von gestern
-      </h3>
-
-      <h3 data-en class="hidden">
-        The report is from yesterday
-      </h3>
-
-
+      <div class="number">02</div>
+      <h3 data-de>OEE ist eine Kennzahl – noch keine Lösung</h3>
+      <h3 data-en class="hidden">OEE is a metric – not yet a solution</h3>
       <p data-de>
-        Was heute auf dem Tisch liegt, beschreibt meist,
-        was gestern in der Produktion passiert ist.
+        Ein OEE-Wert zeigt die Performance. Er sagt allein aber nicht,
+        welche Verlustursache wirtschaftlich am wichtigsten ist und
+        welche Maßnahme den größten Hebel haben könnte.
       </p>
-
       <p data-en class="hidden">
-        What's on the table today usually describes
-        what happened in production yesterday.
+        An OEE figure shows performance. On its own, it does not tell you
+        which loss cause matters most economically or which action may
+        have the greatest impact.
       </p>
-
     </article>
-
 
     <article class="card">
-
-      <div class="number">
-        02
-      </div>
-
-
-      <h3 data-de>
-        Die Kennzahl sagt, was war. Nicht, was jetzt zu tun ist
-      </h3>
-
-      <h3 data-en class="hidden">
-        The number tells you what happened. Not what to do next
-      </h3>
-
-
+      <div class="number">03</div>
+      <h3 data-de>Analyse bindet wertvolle Zeit</h3>
+      <h3 data-en class="hidden">Analysis consumes valuable time</h3>
       <p data-de>
-        Auch ein exakt gemessener OEE beantwortet nicht automatisch,
-        welche Ursache gerade am meisten kostet und was als Erstes
-        angegangen werden sollte.
+        Produktionsleitung und Team verbringen Zeit mit Datenaufbereitung,
+        Abstimmung und Reports – statt sich auf Ursachen, Maßnahmen und
+        Umsetzung zu konzentrieren.
       </p>
-
       <p data-en class="hidden">
-        Even a precisely measured OEE doesn't automatically tell you
-        which cause is costing the most right now, or what to
-        tackle first.
+        Production leaders and teams spend time preparing data, aligning
+        information and creating reports instead of focusing on causes,
+        actions and implementation.
       </p>
-
     </article>
-
-
-    <article class="card">
-
-      <div class="number">
-        03
-      </div>
-
-
-      <h3 data-de>
-        Kleine Verluste addieren sich unbemerkt
-      </h3>
-
-      <h3 data-en class="hidden">
-        Small losses add up unnoticed
-      </h3>
-
-
-      <p data-de>
-        Ausschuss, Nacharbeit, ein ineffizienter Ablauf, eine
-        Stillstandsstunde — einzeln wirken sie klein. In Summe
-        wird selten sichtbar, was sie zusammen wirklich kosten.
-      </p>
-
-      <p data-en class="hidden">
-        Scrap, rework, an inefficient process, an hour of
-        downtime — each looks small on its own. What they add
-        up to is rarely made visible.
-      </p>
-
-    </article>
-
-
   </div>
 
 
-  <div class="guarantee" data-de>
-    <strong>
-      Größenordnung:
-    </strong>
-    Ob Stillstand, Ausschuss oder ein Ablauf, der nicht so läuft
-    wie angenommen — einzeln wirken diese Verluste klein. Über
-    Wochen summiert, machen sie oft mehrere zehntausend Euro aus,
-    ohne dass jemand die Gesamtsumme kennt.
+  <div class="guarantee">
+    <strong data-de>Die entscheidende Frage:</strong>
+    <strong data-en class="hidden">The key question:</strong>
+    <span data-de>
+      Wie lange dauert es in Ihrem Werk, bis Sie nach einem ungeplanten
+      Stillstand die wirtschaftlich relevante Ursache und die richtige
+      Priorität kennen?
+    </span>
+    <span data-en class="hidden">
+      How long does it take in your plant, after an unplanned stoppage,
+      to know the economically relevant cause and the right priority?
+    </span>
   </div>
 
-  <div class="guarantee hidden" data-en>
-    <strong>
-      Order of magnitude:
-    </strong>
-    Whether it's downtime, scrap, or a process that doesn't run
-    as assumed — each loss looks small on its own. Summed up over
-    weeks, they often add up to tens of thousands of euros,
-    without anyone knowing the total.
-  </div>
+  <p style="margin-top:18px;font-size:15px;color:var(--muted)" data-de>
+    Für mittelständische Produktionsunternehmen: Maschinenbau, Kunststoff, Metall, Automotive-Zulieferer, Montage.
+    Ansprechpartner: Werksleiter, Produktionsleiter, Geschäftsführer mit Operations-Verantwortung.
+  </p>
+  <p style="margin-top:18px;font-size:15px;color:var(--muted)" class="hidden" data-en>
+    For medium-sized manufacturers: mechanical engineering, plastics, metalworking, automotive suppliers, assembly.
+    Typical contacts: plant managers, production managers, managing directors responsible for operations.
+  </p>
 
 </div>
-
 </section>
 
-
-<!-- =========================================================
-CONSEQUENCE
-========================================================= -->
-
-<section id="konsequenz">
-
-<div class="container split">
-
-
-  <div class="highlight">
-
-    <div class="kicker" data-de>
-      Die Folge
-    </div>
-
-    <div class="kicker hidden" data-en>
-      The consequence
-    </div>
-
-
-    <blockquote data-de>
-      Wenn die Ursache zu spät klar wird,
-      läuft der Verlust weiter.
-    </blockquote>
-
-    <blockquote data-en class="hidden">
-      When the cause becomes clear too late,
-      the loss continues.
-    </blockquote>
-
-  </div>
-
-
-  <div class="card">
-
-    <p data-de>
-      Probleme bleiben länger offen. Teams verbringen Zeit mit
-      Analyse und Abstimmung. Prioritäten werden schwieriger.
-      Und Verbesserungsmöglichkeiten werden erst erkannt,
-      wenn bereits Zeit oder Geld verloren wurde.
-    </p>
-
-    <p data-en class="hidden">
-      Problems remain open longer. Teams spend time analysing
-      and aligning. Priorities become harder to see.
-      And improvement opportunities may only be recognised
-      after time or money has already been lost.
-    </p>
-
-  </div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-SOLUTION
-========================================================= -->
-
-<section id="loesung">
-
+<!-- APPROACH (compact) -->
+<section id="ansatz" style="padding:30px 0">
 <div class="container">
-
-
-  <div class="section-head" data-de>
-
-    <div class="kicker">
-      Was wir verändern
-    </div>
-
-
-    <h2>
-      Nicht mehr analysieren.
-      Schneller verstehen, entscheiden und Prioritäten setzen.
-    </h2>
-
-
-    <p>
-      AI OpEx verbindet operative Erfahrung mit strukturierter
-      Problemlösung und Datenanalyse. Das Ziel ist kein
-      Analyse-Projekt — das Ziel ist ein System, das dem
-      Management hilft, jeden Tag schneller zu entscheiden.
+  <div class="highlight" style="text-align:center">
+    <div class="kicker" data-de>Unser Ansatz</div>
+    <div class="kicker hidden" data-en>Our approach</div>
+    <p style="margin:12px 0;font-size:24px;font-weight:750;letter-spacing:-.02em" data-de>
+      Lean-Disziplin + schnelle Datenanalyse = AI OpEx
     </p>
-
-  </div>
-
-
-  <div class="section-head hidden" data-en>
-
-    <div class="kicker">
-      What we change
-    </div>
-
-
-    <h2>
-      Don't analyse more.
-      Understand, decide and set priorities faster.
-    </h2>
-
-
-    <p>
-      AI OpEx combines operational experience with structured
-      problem-solving and data analysis. The goal is not an
-      analysis project — the goal is a system that helps
-      management decide faster, every day.
+    <p style="margin:12px 0;font-size:24px;font-weight:750;letter-spacing:-.02em" class="hidden" data-en>
+      Lean discipline + fast data analysis = AI OpEx
     </p>
-
+    <p style="margin:0;color:var(--muted)" data-de>
+      Ich beginne nicht mit der Frage, welche Technologie wir einsetzen,
+      sondern mit der Frage: Welches Problem kostet Ihr Werk Geld?
+    </p>
+    <p style="margin:0;color:var(--muted)" class="hidden" data-en>
+      I do not start by asking which technology we should use, but by
+      asking: Which problem is costing your plant money?
+    </p>
   </div>
-
-
-  <div class="highlight" style="max-width:640px;margin:0 auto;text-align:center">
-
-    <blockquote data-de>
-      Das Ziel ist nicht mehr Technologie.
-      Das Ziel ist, Prioritäten zu erkennen und schneller
-      zu entscheiden.
-    </blockquote>
-
-    <blockquote data-en class="hidden">
-      The goal is not more technology.
-      The goal is to see priorities clearly and decide
-      faster.
-    </blockquote>
-
-  </div>
-
 </div>
-
 </section>
 
-
-<!-- =========================================================
-OUR APPROACH
-========================================================= -->
-
-<section id="ansatz">
-
-<div class="container split">
-
-
-  <div class="highlight">
-
-    <div class="kicker" data-de>
-      Unser Ansatz
-    </div>
-
-    <div class="kicker hidden" data-en>
-      Our approach
-    </div>
-
-
-    <blockquote data-de>
-      Schneller verstehen, was in der Produktion passiert.
-    </blockquote>
-
-    <blockquote data-en class="hidden">
-      Understand faster what is happening in production.
-    </blockquote>
-
-  </div>
-
-
-  <div class="card">
-
-    <div class="kicker" data-de>
-      Warum Wir?
-    </div>
-
-    <div class="kicker hidden" data-en>
-      Why Us?
-    </div>
-
-
-    <ul class="checklist">
-
-
-      <li data-de>
-        Erfahrung aus echter Werksverantwortung — nicht nur aus Beratung
-      </li>
-
-      <li data-en class="hidden">
-        Experience from real plant responsibility — not just consulting
-      </li>
-
-
-      <li data-de>
-        Wir starten mit dem Produktionsproblem —
-        nicht mit einer Technologie, die ein Problem sucht
-      </li>
-
-      <li data-en class="hidden">
-        We start with the production problem —
-        not with a technology looking for one
-      </li>
-
-
-      <li data-de>
-        Ihre vorhandenen Daten sind der Ausgangspunkt
-      </li>
-
-      <li data-en class="hidden">
-        Your existing data is the starting point
-      </li>
-
-
-      <li data-de>
-        Der wirtschaftliche Nutzen steht vor der Technologie
-      </li>
-
-      <li data-en class="hidden">
-        Economic value comes before technology
-      </li>
-
-
-    </ul>
-
-  </div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-METHOD NAME &amp; ROADMAP
-========================================================= -->
-
-<section id="methode-arc">
-
+<!-- DIAGNOSTIC OFFER -->
+<section id="diagnostic">
 <div class="container">
 
   <div class="section-head" data-de>
-
-    <div class="kicker">
-      Kein Zufallsprodukt
-    </div>
-
-    <h2>
-      Die AI-OpEx Methode
-    </h2>
-
+    <div class="kicker">Der konkrete Einstieg</div>
+    <h2>AI OpEx Diagnostic: Ein Problem. Ihre Daten. Eine klare Entscheidung.</h2>
     <p>
-      Gewachsen aus echter Werksverantwortung, nicht am
-      Reißbrett entstanden — eine Kombination aus Datenanalyse,
-      strukturiertem Problem Solving, Lean-Prinzipien und AI.
-      Kein improvisierter Ansatz, sondern ein Weg mit klaren
-      Stufen.
+      Wir konzentrieren uns auf ein konkretes operatives Problem –
+      beispielsweise Stillstände, OEE-Verluste oder Ausschuss.
+      Gemeinsam klären wir die Fragestellung, analysieren die verfügbaren
+      Daten und bewerten die wirtschaftliche Bedeutung der Ergebnisse. Auf Wunsch beginne ich mit einem Werksrundgang vor Ort.
     </p>
-
   </div>
 
   <div class="section-head hidden" data-en>
-
-    <div class="kicker">
-      Not a one-off idea
-    </div>
-
-    <h2>
-      The AI-OpEx Method
-    </h2>
-
+    <div class="kicker">The practical starting point</div>
+    <h2>AI OpEx Diagnostic: One problem. Your data. A clear decision.</h2>
     <p>
-      Grown out of real plant responsibility, not designed on
-      a drawing board — a combination of data analysis,
-      structured problem solving, Lean principles and AI. Not
-      an improvised approach, but a path with clear stages.
+      We focus on one concrete operational problem – for example downtime,
+      OEE losses or scrap. Together, we clarify the question, analyse the
+      available data and assess the economic relevance of the findings. If you like, I start with a plant walk on site.
     </p>
-
   </div>
 
+  <div class="offer">
+    <div class="offer-main">
+      <div class="kicker" data-de>Was wir gemeinsam tun</div>
+      <div class="kicker hidden" data-en>What we do together</div>
 
-  <div class="process">
+      <div class="process" style="grid-template-columns:1fr;margin-top:18px">
+        <div class="step">
+          <div class="num">01</div>
+          <h3 data-de>Problem und Daten verstehen</h3>
+          <h3 data-en class="hidden">Understand the problem and data</h3>
+          <p data-de>Wir definieren die operative Fragestellung, relevante KPIs, Datenquellen und den heutigen Entscheidungsprozess.</p>
+          <p data-en class="hidden">We define the operational question, relevant KPIs, data sources and current decision process.</p>
+        </div>
 
-    <div class="step">
+        <div class="step">
+          <div class="num">02</div>
+          <h3 data-de>Verluste analysieren und priorisieren</h3>
+          <h3 data-en class="hidden">Analyse and prioritise losses</h3>
+          <p data-de>Wir untersuchen OEE- und Margenverluste, Stillstände und relevante Einflussfaktoren und bewerten ihre wirtschaftliche Wirkung.</p>
+          <p data-en class="hidden">We examine OEE and margin losses, downtime and relevant influencing factors, assessing their economic impact.</p>
+        </div>
 
-      <div class="num">
-        01
+        <div class="step">
+          <div class="num">03</div>
+          <h3 data-de>Entscheidung vorbereiten</h3>
+          <h3 data-en class="hidden">Prepare the decision</h3>
+          <p data-de>Sie erhalten priorisierte Handlungsfelder, eine nachvollziehbare Bewertung und eine Grundlage für den nächsten Schritt.</p>
+          <p data-en class="hidden">You receive prioritised areas for action, a traceable assessment and a basis for the next step.</p>
+        </div>
       </div>
 
-      <h3 data-de>
-        AI OpEx Diagnostic
-      </h3>
-
-      <h3 data-en class="hidden">
-        AI OpEx Diagnostic
-      </h3>
-
-      <p data-de>
-        Der Einstieg — verfügbar ab sofort. Ein reales Problem,
-        Ihre Daten, klare operative Erkenntnisse.
-      </p>
-
-      <p data-en class="hidden">
-        The entry point — available now. One real problem,
-        your data, clear operational insights.
-      </p>
-
+      <div class="guarantee">
+        <strong data-de>Wichtig:</strong>
+        <strong data-en class="hidden">Important:</strong>
+        <span data-de>
+          Das Diagnostic arbeitet mit vorhandenen Daten und ohne
+          Produktionsunterbrechung. Wenn sich kein relevantes
+          Verbesserungspotenzial erkennen lässt, empfehle ich keinen
+          weiteren Schritt.
+        </span>
+        <span data-en class="hidden">
+          The Diagnostic works with existing data and without interrupting
+          production. If no relevant improvement potential can be identified,
+          I will not recommend a further step.
+        </span>
+      </div>
     </div>
 
-    <div class="step">
+    <div class="offer-price">
+      <div class="kicker" data-de>Festpreisangebot</div>
+      <div class="kicker hidden" data-en>Fixed-price offer</div>
 
-      <div class="num">
-        02
+      <h3 data-de>AI OpEx Diagnostic</h3>
+      <h3 data-en class="hidden">AI OpEx Diagnostic</h3>
+
+      <div class="price" style="margin-bottom:2px">4.800 €</div>
+      <div style="font-size:17px;font-weight:700;color:var(--text);letter-spacing:0;margin:0 0 10px">
+        <span data-de>zzgl. MwSt.</span><span data-en class="hidden">excl. VAT</span>
       </div>
 
-      <h3 data-de>
-        AI OpEx Deploy
-      </h3>
+      <div class="price-caption" data-de>Festpreis für ein klar abgegrenztes Diagnostic-Projekt.</div>
+      <div class="price-caption hidden" data-en>Fixed price (excl. VAT) for a clearly scoped Diagnostic project.</div>
 
-      <h3 data-en class="hidden">
-        AI OpEx Deploy
-      </h3>
+      <ul class="checklist" style="margin-top:20px">
+        <li data-de>Ein konkretes operatives Problem</li>
+        <li data-en class="hidden">One concrete operational problem</li>
 
-      <p data-de>
-        Nächste Ausbaustufe: die Diagnose wird zu einem
-        wiederkehrenden Prozess im Tagesgeschäft.
+        <li data-de>Analyse Ihrer vorhandenen Produktionsdaten</li>
+        <li data-en class="hidden">Analysis of your existing production data</li>
+
+        <li data-de>Bewertung von OEE- und wirtschaftlichen Verlusten</li>
+        <li data-en class="hidden">Assessment of OEE and economic losses</li>
+
+        <li data-de>Priorisierte Handlungsfelder</li>
+        <li data-en class="hidden">Prioritised areas for action</li>
+
+        <li data-de>Entscheidungsgrundlage für das weitere Vorgehen</li>
+        <li data-en class="hidden">Decision basis for the next steps</li>
+
+        <li data-de>Bericht und Abschlusspräsentation</li>
+        <li data-en class="hidden">Report and final presentation</li>
+
+        <li data-de>Ergebnis in wenigen Wochen ab Datenzugang</li>
+        <li data-en class="hidden">Results within a few weeks of data access</li>
+      </ul>
+
+      <p class="price-caption" style="margin-top:18px" data-de>
+        Nicht enthalten sind die technische Umsetzung eines Deployments,
+        eine vollständige Systemintegration oder ein laufender AI-Agent.
+        Diese Themen werden – falls sinnvoll – separat bewertet.
+      </p>
+      <p class="price-caption hidden" style="margin-top:18px" data-en>
+        Technical deployment, full system integration and a continuously
+        operating AI agent are not included. These topics are assessed
+        separately if appropriate.
       </p>
 
-      <p data-en class="hidden">
-        Next stage: the diagnostic becomes a recurring
-        process in daily operations.
-      </p>
-
+      <a class="btn primary" href="#kontakt" style="margin-top:22px">
+        <span data-de>Diagnostic besprechen</span>
+        <span data-en class="hidden">Discuss the Diagnostic</span>
+      </a>
     </div>
-
-    <div class="step">
-
-      <div class="num">
-        03
-      </div>
-
-      <h3 data-de>
-        AI OpEx Control
-      </h3>
-
-      <h3 data-en class="hidden">
-        AI OpEx Control
-      </h3>
-
-      <p data-de>
-        Langfristige Richtung: ein System, das täglich Teil
-        der Entscheidungsroutine des Managements wird.
-      </p>
-
-      <p data-en class="hidden">
-        Long-term direction: a system that becomes part of
-        management's daily decision routine.
-      </p>
-
-    </div>
-
   </div>
 
 </div>
-
 </section>
 
-
-<!-- =========================================================
-METHOD
-========================================================= -->
-
-<section id="methode">
-
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
 <div class="container">
+  <div class="section-head">
+    <div class="kicker" data-de>Häufige Fragen</div>
+    <div class="kicker hidden" data-en>Common questions</div>
+  </div>
+  <div class="cards" style="grid-template-columns:1fr 1fr">
 
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:800"><span data-de>Was ist mit Datenschutz und unseren Daten?</span><span class="hidden" data-en>What about data protection and our data?</span></summary>
+      <p data-de>Vor Projektstart schließen wir eine Geheimhaltungs- und Auftragsverarbeitungsvereinbarung. Wir legen vorab fest, welche Daten ich sehe, wo sie liegen und wann sie gelöscht werden.</p>
+      <p class="hidden" data-en>Before the project starts, we sign a non-disclosure and data processing agreement. We agree in advance which data I see, where it is stored and when it is deleted.</p>
+    </details>
 
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:800"><span data-de>Und der Betriebsrat?</span><span class="hidden" data-en>What about the works council?</span></summary>
+      <p data-de>Den beziehe ich gern früh ein. Wir können mit Produktions- und Maschinendaten ohne Personenbezug beginnen.</p>
+      <p class="hidden" data-en>I am happy to involve it early. We can start with production and machine data without personal reference.</p>
+    </details>
+
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:800"><span data-de>Wir haben schon ERP oder MES.</span><span class="hidden" data-en>We already have ERP or MES.</span></summary>
+      <p data-de>Genau, die Daten sind da. Ich ersetze kein System, sondern prüfe, ob die Zahlen bei der richtigen Person ankommen und was sie wirtschaftlich bedeuten.</p>
+      <p class="hidden" data-en>Exactly, the data is there. I do not replace any system. I check whether the numbers reach the right person and what they mean economically.</p>
+    </details>
+
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:800"><span data-de>Was, wenn unsere Daten lückenhaft sind?</span><span class="hidden" data-en>What if our data has gaps?</span></summary>
+      <p data-de>Dann sage ich das offen und zeige, was für eine verlässliche Erfassung nötig wäre. Eine Analyse auf unzuverlässigen Daten gebe ich nicht als belastbar aus.</p>
+      <p class="hidden" data-en>Then I will say so openly and show what a reliable data capture would require. I will not present an analysis on unreliable data as dependable.</p>
+    </details>
+
+  </div>
+</div>
+</section>
+
+<!-- AFTER THE DIAGNOSTIC -->
+<section id="roadmap" style="padding-top:20px">
+<div class="container">
   <div class="section-head" data-de>
-
-    <div class="kicker">
-      Zwei Wege, die allein nicht reichen
-    </div>
-
-
-    <h2>
-      Strukturiert. Schnell. Governed.
-    </h2>
-
-
-    <p>
-      Klassische Methoden und moderne AI haben jeweils klare Stärken —
-      aber auch Grenzen. Wir verbinden beides, statt uns für eines
-      zu entscheiden.
-    </p>
-
+    <div class="kicker">Danach</div>
+    <h2>Ein klarer Einstieg. Eine schrittweise Weiterentwicklung.</h2>
+    <p><strong>Deploy:</strong> Implementierung der validierten Lösung im operativen Tagesgeschäft. Umfang und Machbarkeit werden separat vereinbart. <strong>Control:</strong> Unternehmensweites, kontinuierliches Monitoring und Unterstützung operativer Entscheidungsprozesse. Die Details werden zu einem späteren Zeitpunkt gemeinsam abgestimmt.</p>
   </div>
-
-
   <div class="section-head hidden" data-en>
-
-    <div class="kicker">
-      Two approaches that fall short alone
-    </div>
-
-
-    <h2>
-      Structured. Fast. Governed.
-    </h2>
-
-
-    <p>
-      Traditional methods and modern AI each have clear strengths —
-      but also limitations. We combine both, instead of choosing
-      one.
-    </p>
-
+    <div class="kicker">Afterwards</div>
+    <h2>A clear starting point. A step-by-step path forward.</h2>
+    <p><strong>Deploy:</strong> implementation of the validated solution in daily operations. Scope and feasibility are agreed separately. <strong>Control:</strong> company-wide continuous monitoring and operational decision support. Details will be agreed at a later stage.</p>
   </div>
-
-
-  <div class="method-grid">
-
-
-    <!-- 01 -->
-
-    <article class="method-card">
-
-      <div class="method-label" data-de>
-        Ohne AI OpEx
-      </div>
-
-      <div class="method-label hidden" data-en>
-        Without AI OpEx
-      </div>
-
-
-      <h3 data-de>
-        Lean Six Sigma
-      </h3>
-
-      <h3 data-en class="hidden">
-        Lean Six Sigma
-      </h3>
-
-
-      <p data-de>
-        Strukturiert und diszipliniert — aber in vielen Situationen
-        zu langsam, wenn operative Entscheidungen schnell getroffen
-        werden müssen.
-      </p>
-
-      <p data-en class="hidden">
-        Structured and disciplined — but in many situations
-        too slow when operational decisions need to be made quickly.
-      </p>
-
-    </article>
-
-
-    <!-- 02 -->
-
-    <article class="method-card">
-
-      <div class="method-label" data-de>
-        Ohne AI OpEx
-      </div>
-
-      <div class="method-label hidden" data-en>
-        Without AI OpEx
-      </div>
-
-
-      <h3 data-de>
-        AI
-      </h3>
-
-      <h3 data-en class="hidden">
-        AI
-      </h3>
-
-
-      <p data-de>
-        Schnell und leistungsfähig — aber ohne klare Methodik,
-        Governance und menschliche Kontrolle potenziell
-        unkontrolliert.
-      </p>
-
-      <p data-en class="hidden">
-        Fast and powerful — but without clear methodology,
-        governance and human oversight, potentially uncontrolled.
-      </p>
-
-    </article>
-
-
-    <!-- 03 -->
-
-    <article class="method-card">
-
-      <div class="method-label method-recommended" data-de>
-        Mit AI OpEx · Unser Ansatz
-      </div>
-
-      <div class="method-label method-recommended hidden" data-en>
-        With AI OpEx · Our approach
-      </div>
-
-
-      <h3 data-de>
-        Strukturiert. Schnell. Governed.
-      </h3>
-
-      <h3 data-en class="hidden">
-        Structured. Fast. Governed.
-      </h3>
-
-
-      <p data-de>
-        AI und innovative Technologien werden innerhalb klarer
-        operativer Methoden und Systeme eingesetzt.
-      </p>
-
-      <p data-en class="hidden">
-        AI and innovative technologies are integrated within
-        clear operational methods and systems.
-      </p>
-
-    </article>
-
-
-  </div>
-
-
-  <div class="method-result">
-
-
-    <h3 data-de>
-      <strong>
-        Schneller bewegen, ohne Disziplin aufzugeben.
-      </strong>
-    </h3>
-
-
-    <h3 data-en class="hidden">
-      <strong>
-        Move faster, without giving up discipline.
-      </strong>
-    </h3>
-
-
-    <p data-de>
-      Analytics und AI kommen dort zum Einsatz, wo sie einen
-      konkreten Vorteil schaffen — nie als Selbstzweck.
-    </p>
-
-
-    <p data-en class="hidden">
-      Analytics and AI are used only where they create a
-      concrete advantage — never as an end in themselves.
-    </p>
-
-
-  </div>
-
 </div>
-
 </section>
 
-
-<!-- =========================================================
-FIRST STEP
-========================================================= -->
-
-<section id="prozess">
-
-<div class="container">
-
-
-  <div class="section-head" data-de>
-
-    <div class="kicker">
-      Der erste Schritt
-    </div>
-
-
-    <h2>
-      Ein reales Problem. Ihre realen Daten. Klare Entscheidungen.
-    </h2>
-
-
-    <p>
-      Wir wenden unseren Ansatz auf ein konkretes operatives Problem an
-      und prüfen, was Ihre vorhandenen Daten tatsächlich zeigen.
-      Ohne neues IT-System als Voraussetzung und ohne
-      Produktionsunterbrechung.
-    </p>
-
-  </div>
-
-
-  <div class="section-head hidden" data-en>
-
-    <div class="kicker">
-      The first step
-    </div>
-
-
-    <h2>
-      One real problem. Your real data. Clear decisions.
-    </h2>
-
-
-    <p>
-      We apply our approach to one concrete operational problem
-      and examine what your existing data actually shows.
-      No new IT system required and no production interruption.
-    </p>
-
-  </div>
-
-
-  <div class="process">
-
-
-    <div class="step">
-
-      <div class="num">
-        01
-      </div>
-
-
-      <h3 data-de>
-        Problem verstehen
-      </h3>
-
-      <h3 data-en class="hidden">
-        Understand the problem
-      </h3>
-
-
-      <p data-de>
-        Wir definieren die konkrete Fragestellung
-        und betrachten die operative Realität.
-      </p>
-
-      <p data-en class="hidden">
-        We define the concrete question
-        and look at the operational reality.
-      </p>
-
-    </div>
-
-
-    <div class="step">
-
-      <div class="num">
-        02
-      </div>
-
-
-      <h3 data-de>
-        Ursache und Verlust klären
-      </h3>
-
-      <h3 data-en class="hidden">
-        Clarify cause and loss
-      </h3>
-
-
-      <p data-de>
-        Wir arbeiten mit Ihren vorhandenen Daten, um sichtbar
-        zu machen, wo der relevante Verlust entsteht und was
-        ihn treibt.
-      </p>
-
-      <p data-en class="hidden">
-        We work with your existing data to make visible
-        where the relevant loss occurs and what drives it.
-      </p>
-
-    </div>
-
-
-    <div class="step">
-
-      <div class="num">
-        03
-      </div>
-
-
-      <h3 data-de>
-        Entscheidung vorbereiten
-      </h3>
-
-      <h3 data-en class="hidden">
-        Prepare the decision
-      </h3>
-
-
-      <p data-de>
-        Am Ende steht eine belastbare Entscheidungsgrundlage
-        und ein klar priorisierter nächster Schritt.
-      </p>
-
-      <p data-en class="hidden">
-        The result is an evidence-based decision foundation
-        and one clearly prioritised next action.
-      </p>
-
-    </div>
-
-
-  </div>
-
-
-  <div class="guarantee" data-de>
-
-    <strong>
-      Kein unnötiges Risiko:
-    </strong>
-
-    Wenn sich kein relevantes Verbesserungspotenzial erkennen lässt,
-    empfehlen wir keinen weiteren Schritt.
-
-  </div>
-
-
-  <div class="guarantee hidden" data-en>
-
-    <strong>
-      No unnecessary risk:
-    </strong>
-
-    If no relevant improvement potential can be identified,
-    we do not recommend a further step.
-
-  </div>
-
-
-  <div class="output-box">
-
-
-    <h3 data-de>
-      Was am Ende klarer ist
-    </h3>
-
-    <h3 data-en class="hidden">
-      What becomes clear
-    </h3>
-
-
-    <ul class="checklist">
-
-
-      <li data-de>
-        Wo ein relevanter Verlust entsteht
-      </li>
-
-      <li data-en class="hidden">
-        Where a relevant loss occurs
-      </li>
-
-
-      <li data-de>
-        Welche Ursache oder Einflussfaktoren relevant sind
-      </li>
-
-      <li data-en class="hidden">
-        Which causes or influencing factors matter
-      </li>
-
-
-      <li data-de>
-        Welche Maßnahme als Nächstes sinnvoll ist
-      </li>
-
-      <li data-en class="hidden">
-        Which action makes sense next
-      </li>
-
-
-    </ul>
-
-  </div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-VISION
-========================================================= -->
-
-<section id="vision">
-
-<div class="container">
-
-  <div class="highlight">
-
-    <div class="kicker" data-de>
-      Der Einstieg
-    </div>
-
-    <div class="kicker hidden" data-en>
-      Where you start
-    </div>
-
-
-    <p data-de>
-      AI OpEx Diagnostic ist der Teil der AI-OpEx Methode, der heute
-      verfügbar ist: eine einmalige, fokussierte Analyse auf
-      Ihren Daten. AI OpEx Deploy und AI OpEx Control sind die
-      Richtung, in die sich die Methode entwickelt — heute
-      sprechen wir aber über Ihr konkretes Problem, nicht über
-      ein zukünftiges Produkt.
-    </p>
-
-    <p data-en class="hidden">
-      AI OpEx Diagnostic is the part of the AI-OpEx Method available
-      today: a one-off, focused analysis of your data. AI OpEx Deploy
-      and AI OpEx Control are the direction the method is
-      moving in — today, though, we're talking about your
-      specific problem, not a future product.
-    </p>
-
-  </div>
-
-</div>
-
-</section>
-
-
-<!-- =========================================================
-FOUNDER
-========================================================= -->
-
+<!-- FOUNDER -->
 <section id="ueber">
-
 <div class="container">
-
 
   <div class="section-head">
+    <div class="kicker" data-de>Wer hinter AI OpEx steht</div>
+    <div class="kicker hidden" data-en>Who is behind AI OpEx</div>
 
-
-    <div class="kicker">
-      Founder
-    </div>
-
-
-    <h2 data-de>
-      Operative Erfahrung, bevor Technologie ins Spiel kommt.
-    </h2>
-
-    <h2 data-en class="hidden">
-      Operational experience before technology comes into play.
-    </h2>
-
+    <h2 data-de>Ich kenne den Druck, wenn die Produktion laufen muss – und die Zahlen stimmen müssen.</h2>
+    <h2 data-en class="hidden">I know the pressure of keeping production running – and making the numbers work.</h2>
   </div>
 
-
   <div class="bio">
-
-
     <div class="portrait">
-
-      <img
-        src="tomas-frongia.jpg"
-        alt="Tomas Francesco Frongia"
-      >
-
+      <img src="tomas-frongia.jpg" alt="Tomas Francesco Frongia – Founder AI OpEx">
     </div>
 
-
     <div>
-
-
-      <h3>
-        Tomas Francesco Frongia
-      </h3>
-
+      <h3 style="font-size:25px;margin:0 0 8px">Tomas Francesco Frongia</h3>
 
       <p class="bio-text" data-de>
-        Interim Plant Director, Lean Six Sigma Black Belt und Gründer
-        von AI OpEx. Rund 20 Jahre operative Erfahrung in Deutschland
-        und Italien — darunter Verantwortung für Produktionsstandorte
-        mit voller P&amp;L-Verantwortung.
+        Interim Plant Director, Maschinenbauingenieur, Lean Six Sigma
+        Black Belt und Gründer von AI OpEx. Rund 20 Jahre operative
+        Erfahrung in Produktionsunternehmen in Deutschland und Italien.
+        Dazu gehören Werks- und Produktionsverantwortung, P&L,
+        Shopfloor Management, Lean, OEE, SMED und operative Turnarounds.
       </p>
-
 
       <p class="bio-text hidden" data-en>
-        Interim Plant Director, Lean Six Sigma Black Belt and founder
-        of AI OpEx. Around 20 years of operational experience in
-        Germany and Italy, including responsibility for manufacturing
-        sites with full P&amp;L ownership.
+        Interim Plant Director, mechanical engineer, Lean Six Sigma
+        Black Belt and founder of AI OpEx. Around 20 years of operational
+        experience in manufacturing companies in Germany and Italy,
+        including plant and production responsibility, P&L, shopfloor
+        management, Lean, OEE, SMED and operational turnarounds.
       </p>
-
 
       <p class="bio-text" data-de>
-        AI OpEx entstand aus einer einfachen Beobachtung:
-        In der Produktion fehlen häufig nicht die Daten.
-        Es fehlt die Zeit und Klarheit, aus ihnen schnell genug
-        eine belastbare Entscheidung zu machen.
+        Ich habe AI OpEx gegründet, weil ich aus eigener Erfahrung weiß,
+        wie viel Zeit in Produktionsbetrieben verloren geht, wenn Daten
+        zwar vorhanden sind, aber nicht schnell genug in klare
+        Entscheidungen übersetzt werden.
       </p>
-
 
       <p class="bio-text hidden" data-en>
-        AI OpEx grew from a simple observation:
-        manufacturing companies often do not lack data.
-        They lack the time and clarity to turn it into
-        a reliable decision quickly enough.
+        I founded AI OpEx because I know from first-hand experience how
+        much time manufacturing businesses lose when data exists but
+        cannot be translated into clear decisions quickly enough.
       </p>
 
-
-      <a
-        class="founder-link"
-        href="https://www.tomasfrongia.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-de
-      >
-        Mehr über meine Interim-Mandate als Werksleiter → tomasfrongia.com
+      <a class="founder-link" href="https://www.tomasfrongia.com/" target="_blank" rel="noopener noreferrer">
+        <span data-de>Mehr über meine Interim-Mandate und operative Erfahrung →</span>
+        <span data-en class="hidden">More about my interim assignments and operational experience →</span>
       </a>
-
-      <a
-        class="founder-link hidden"
-        href="https://www.tomasfrongia.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-en
-      >
-        More on my interim plant management engagements → tomasfrongia.com
-      </a>
-
 
       <div class="stats">
-
-
         <div class="stat">
-
-          <strong>
-            20+
-          </strong>
-
-          <span data-de>
-            Jahre operative Erfahrung
-          </span>
-
-          <span data-en class="hidden">
-            Years of operational experience
-          </span>
-
+          <strong>20+</strong>
+          <span data-de>Jahre operative Industrieerfahrung</span>
+          <span data-en class="hidden">Years of operational industry experience</span>
         </div>
 
-
         <div class="stat">
-
-          <strong>
-            P&amp;L
-          </strong>
-
-          <span data-de>
-            Werksverantwortung
-          </span>
-
-          <span data-en class="hidden">
-            Plant responsibility
-          </span>
-
+          <strong>P&amp;L</strong>
+          <span data-de>Volle Ergebnisverantwortung am Standort</span>
+          <span data-en class="hidden">Full profit and loss responsibility at plant level</span>
         </div>
 
-
         <div class="stat">
-
-          <strong>
-            3-Schicht
-          </strong>
-
-          <span data-de>
-            Produktionsumfeld
-          </span>
-
-          <span data-en class="hidden">
-            Manufacturing environment
-          </span>
-
+          <strong>3 Schichten</strong>
+          <span data-de>Produktionsumfeld</span>
+          <span data-en class="hidden">Production environment</span>
         </div>
 
-
         <div class="stat">
-
-          <strong>
-            DE + IT
-          </strong>
-
-          <span data-de>
-            Internationale Erfahrung
-          </span>
-
-          <span data-en class="hidden">
-            International experience
-          </span>
-
+          <strong>DE + IT</strong>
+          <span data-de>Internationale Erfahrung</span>
+          <span data-en class="hidden">International experience</span>
         </div>
-
-
       </div>
 
     </div>
-
   </div>
 
-</div>
+  <!-- REFERENCES -->
+  <div id="referenzen" style="margin-top:55px">
+    <div class="section-head" data-de>
+      <div class="kicker">Referenzen aus früheren operativen Mandaten</div>
+      <h2>Operative Verantwortung muss sich in Ergebnissen zeigen.</h2>
+      <p>Stimmen aus meinen früheren Mandaten als Werksleiter. Es sind ausdrücklich keine Ergebnisse von AI OpEx Kundenprojekten.</p>
+    </div>
+    <div class="section-head hidden" data-en>
+      <div class="kicker">References from previous operational assignments</div>
+      <h2>Operational responsibility must translate into results.</h2>
+      <p>Voices from my previous engagements as plant manager. They are explicitly not results from AI OpEx customer projects.</p>
+    </div>
 
+    <div class="cards">
+      <article class="card">
+        <div class="ref-number">−40 %</div>
+        <h3 data-de>Werkzeugwechselzeiten</h3>
+        <h3 data-en class="hidden">Changeover times</h3>
+        <p data-de>„… Dank seiner Expertise konnten wir die Werkzeugwechselzeiten um 40 % reduzieren …“</p>
+        <p data-en class="hidden">“… Thanks to his expertise, we were able to reduce mold changeover times by 40% …”</p>
+        <p style="font-size:14px;margin-top:14px"><strong style="color:var(--text)">Gregorio Suriano</strong><br>Operations Director, SMI GmbH</p>
+      </article>
+
+      <article class="card">
+        <div class="ref-number">95 %+</div>
+        <h3 data-de>Stabile Produktivität</h3>
+        <h3 data-en class="hidden">Stable productivity</h3>
+        <p data-de>„Herr Frongia implementierte SMED- und TPM-Systeme, verbesserte die OEE, stabilisierte die Produktivität auf einem Niveau von über 95 % …“</p>
+        <p data-en class="hidden">“Mr. Frongia implemented SMED and TPM systems, improving the OEE, enhancing productivity to a stable level above 95% …”</p>
+        <p style="font-size:14px;margin-top:14px"><strong style="color:var(--text)">Carlo De Regis</strong><br>Managing Director, Lenze Italia SRL</p>
+      </article>
+
+      <article class="card">
+        <div class="ref-number text" data-de>Lean im Alltag</div>
+        <div class="ref-number text hidden" data-en>Lean in daily practice</div>
+        <h3 data-de>Praxis statt Theorie</h3>
+        <h3 data-en class="hidden">Practice over theory</h3>
+        <p data-de>„Tomas macht Lean in der Produktion verständlich und zugänglich und überträgt Lean-Methoden in die tägliche Praxis …“</p>
+        <p data-en class="hidden">“Tomas makes Lean accessible on the shopfloor, translating Lean methods into everyday practice …”</p>
+        <p style="font-size:14px;margin-top:14px"><strong style="color:var(--text)">Marcel Thiel</strong><br>Head of Operations, Emtelle GmbH</p>
+      </article>
+    </div>
+
+    <div class="results-note" data-de>Auszüge aus Referenzen früherer Mandate.</div>
+    <div class="results-note hidden" data-en>Excerpts from references for previous assignments.</div>
+  </div>
+</div>
 </section>
 
-
-<!-- =========================================================
-CTA
-========================================================= -->
-
+<!-- CTA -->
 <section id="kontakt">
-
 <div class="container">
-
-
   <div class="cta">
 
+    <div class="kicker" data-de>Der nächste Schritt</div>
+    <div class="kicker hidden" data-en>The next step</div>
 
-    <div class="kicker" data-de>
-      Nächster Schritt
-    </div>
-
-    <div class="kicker hidden" data-en>
-      Next step
-    </div>
-
-
-    <h2 data-de>
-      Finden wir heraus,
-      wo Ihre Produktion Geld verliert.
-    </h2>
-
-    <h2 data-en class="hidden">
-      Let's find out
-      where your production is losing money.
-    </h2>
-
+    <h2 data-de>Welche Verluste kosten Ihr Werk heute am meisten?</h2>
+    <h2 data-en class="hidden">Which losses are costing your plant the most today?</h2>
 
     <p data-de>
-      In einem kostenlosen 30-Minuten-Gespräch sprechen wir über
-      ein konkretes operatives Problem, Ihre vorhandenen Daten
-      und die Frage, ob AI OpEx dabei sinnvoll unterstützen kann.
+      In einem kostenlosen 30-Minuten-Erstgespräch sprechen wir über
+      Ihre aktuelle operative Herausforderung, die verfügbaren Daten
+      und die Frage, ob ein AI OpEx Diagnostic für Ihr Werk sinnvoll ist.
+      Ohne Verpflichtung und ohne Verkauf einer Technologie um ihrer selbst willen.
     </p>
-
 
     <p data-en class="hidden">
-      In a free 30-minute conversation, we discuss one concrete
-      operational problem, your existing data and whether
-      AI OpEx can provide useful support.
+      In a free 30-minute initial conversation, we discuss your current
+      operational challenge, the available data and whether an AI OpEx
+      Diagnostic makes sense for your plant. No obligation and no
+      technology for technology's sake.
     </p>
-
-
-    <a
-      class="btn primary"
-      href="mailto:info@ai-opex.de?subject=AI%20OpEx%20-%2030-Minuten-Gespr%C3%A4ch"
-    >
+    <a class="btn primary" href="https://zeeg.me/info9248/erstgespraech" target="_blank" rel="noopener noreferrer">
+      <span data-de>Erstgespräch buchen (30 Min.)</span>
+      <span data-en class="hidden">Book an initial conversation (30 min)</span>
+    </a>
+    <a class="btn secondary" style="margin-left:8px"
+       href="mailto:info@ai-opex.de?subject=AI%20OpEx%20-%20Erstgespr%C3%A4ch">
       info@ai-opex.de
     </a>
 
+    <p style="font-size:12px;margin-top:18px" data-de>
+      Deutschland · Italien · Gespräche auf Deutsch, Italienisch und Englisch
+    </p>
+    <p style="font-size:12px;margin-top:18px" class="hidden" data-en>
+      Germany · Italy · Conversations in German, Italian and English
+    </p>
 
   </div>
-
 </div>
-
 </section>
-
 
 </main>
 
-
-<!-- =========================================================
-FOOTER
-========================================================= -->
-
+<!-- FOOTER -->
 <footer>
-
 <div class="container footer-inner">
 
-
   <div>
-    <strong>AI OpEx</strong>
-    · Operative Problemlösung in der Produktion
+    <strong style="color:var(--text)">AI OpEx</strong>
+    <span data-de> · Operational Intelligence für die Produktion</span>
+    <span data-en class="hidden"> · Operational intelligence for manufacturing</span>
   </div>
-
 
   <div class="footer-legal">
-
-
     <a href="impressum.html">
-
-      <span data-de>
-        Impressum
-      </span>
-
-      <span data-en class="hidden">
-        Legal Notice
-      </span>
-
+      <span data-de>Impressum</span>
+      <span data-en class="hidden">Legal Notice</span>
     </a>
 
-
-    <span class="footer-sep">
-      ·
-    </span>
-
+    <span class="footer-sep">·</span>
 
     <a href="privacy.html">
-
-      <span data-de>
-        Datenschutz
-      </span>
-
-      <span data-en class="hidden">
-        Privacy Policy
-      </span>
-
+      <span data-de>Datenschutz</span>
+      <span data-en class="hidden">Privacy Policy</span>
     </a>
 
+    <span class="footer-sep">·</span>
 
-    <span class="footer-sep">
-      ·
-    </span>
-
-
-    <a
-      href="https://www.tomasfrongia.com/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a href="https://www.tomasfrongia.com/" target="_blank" rel="noopener noreferrer">
       Tomas Frongia — Interim
     </a>
-
-
   </div>
 
-
-  <div>
-    Deutschland · Italien · © 2026
-  </div>
-
+  <div>Deutschland · Italien · © 2026</div>
 
 </div>
-
 </footer>
 
-
-<!-- =========================================================
-LANGUAGE SCRIPT
-========================================================= -->
-
 <script>
-
 function setLang(lang){
-
   document.documentElement.lang = lang;
 
-
   document.querySelectorAll('[data-de]').forEach(function(el){
-
-    if(lang === 'de'){
-      el.classList.remove('hidden');
-    }else{
-      el.classList.add('hidden');
-    }
-
+    el.classList.toggle('hidden',lang !== 'de');
   });
-
 
   document.querySelectorAll('[data-en]').forEach(function(el){
-
-    if(lang === 'en'){
-      el.classList.remove('hidden');
-    }else{
-      el.classList.add('hidden');
-    }
-
+    el.classList.toggle('hidden',lang !== 'en');
   });
 
+  document.getElementById('deBtn').classList.toggle('active',lang === 'de');
+  document.getElementById('enBtn').classList.toggle('active',lang === 'en');
 
-  document
-    .getElementById('deBtn')
-    .classList
-    .toggle('active',lang === 'de');
-
-
-  document
-    .getElementById('enBtn')
-    .classList
-    .toggle('active',lang === 'en');
-
-
-  localStorage.setItem(
-    'aiop-ex-lang',
-    lang
-  );
-
+  try{
+    localStorage.setItem('aiop-ex-lang',lang);
+  }catch(e){}
 }
 
+function toggleMenu(){
+  const nav = document.getElementById('mainNav');
+  const btn = document.getElementById('menuToggle');
+  const isOpen = nav.classList.toggle('open');
 
-const savedLang =
-  localStorage.getItem('aiop-ex-lang');
+  btn.setAttribute('aria-expanded',String(isOpen));
+  btn.setAttribute('aria-label',isOpen ? 'Menü schließen' : 'Menü öffnen');
+  btn.textContent = isOpen ? '×' : '☰';
+}
 
+document.querySelectorAll('#mainNav a').forEach(function(link){
+  link.addEventListener('click',function(){
+    document.getElementById('mainNav').classList.remove('open');
+    document.getElementById('menuToggle').setAttribute('aria-expanded','false');
+    document.getElementById('menuToggle').textContent = '☰';
+  });
+});
 
-const initialLang =
-  savedLang === 'en'
-    ? 'en'
-    : 'de';
+let initialLang = 'de';
 
+try{
+  const savedLang = localStorage.getItem('aiop-ex-lang');
+  if(savedLang === 'en') initialLang = 'en';
+}catch(e){}
 
 setLang(initialLang);
-
 </script>
-
 
 </body>
 </html>
